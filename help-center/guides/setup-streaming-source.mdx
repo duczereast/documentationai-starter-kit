@@ -1,0 +1,26 @@
+---
+title: Set Up a Streaming Source
+description: Simple guide to connect a data source to AceMQ in Duczer East.
+---
+
+## Streaming Setup
+
+<Steps>
+  <Step title="Prepare Source">
+    Identify your data producer (e.g., app, sensor, database).
+  </Step>
+  <Step title="Create Stream">
+    In Duczer East dashboard, click "New Stream" and set a stream name.
+  </Step>
+  <Step title="Configure Producer">
+    Use SDK or CLI to send data:
+    ````python
+    from acemq import Producer
+    p = Producer(url="YOUR_CONNECTION_URL", stream="logs")
+    p.send({"event": "update", "value": 123})
+    ````
+  </Step>
+  <Step title="Verify Data Flow">
+    Watch for incoming messages in Duczer East dashboard.
+  </Step>
+</Steps>

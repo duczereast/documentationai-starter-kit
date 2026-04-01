@@ -1,0 +1,191 @@
+---
+title: Integrations and API Management
+description: Learn how to connect Duczer East with third-party systems, manage APIs, and secure enterprise integrations using platforms like WSO2 and MuleSoft.
+---
+
+## Overview
+
+Duczer East provides robust integration capabilities to connect your enterprise systems seamlessly. You can set up API gateways, handle event-driven architectures with webhooks, integrate with platforms like Cloudera and Apigee, manage agent access securely, and modernize legacy systems. These features enable data-centric AI workflows and faster delivery of enterprise solutions.
+
+<Callout kind="info">
+  Start with your API key from the Duczer East dashboard at `https://dashboard.example.com` to enable all integrations.
+</Callout>
+
+## Key Integration Types
+
+Explore the main ways to integrate Duczer East with your ecosystem.
+
+<Columns cols={2}>
+  <Card title="API Gateways" icon="settings" href="#api-gateways">
+    Manage APIs with WSO2 or MuleSoft for secure, scalable access.
+  </Card>
+  <Card title="Event-Driven" icon="zap" href="#event-driven">
+    Use webhooks for real-time data synchronization.
+  </Card>
+  <Card title="Third-Party" icon="package" href="#third-party">
+    Connect to Cloudera, Apigee, and more.
+  </Card>
+  <Card title="Legacy Modernization" icon="database" href="#legacy">
+    Bridge old systems to modern AI pipelines.
+  </Card>
+</Columns>
+
+## Setting Up API Gateways
+
+Configure API gateways to proxy requests to Duczer East endpoints.
+
+<Tabs>
+  <Tab title="WSO2" icon="shield">
+    Deploy a WSO2 API Manager instance and register your Duczer East endpoint.
+
+    <Steps>
+      <Step title="Create API" icon="plus">
+        Log in to WSO2 and create a new REST API pointing to `https://api.example.com/v1/integrations`.
+      </Step>
+      <Step title="Add Policies" icon="lock">
+        Apply rate limiting and OAuth policies.
+      </Step>
+      <Step title="Publish" icon="upload">
+        Publish the API and generate a subscription key.
+      </Step>
+    </Steps>
+
+    <ParamField header="X-API-Key" param-type="string" required="true">
+      Your Duczer East API key for authentication.
+    </ParamField>
+  </Tab>
+  <Tab title="MuleSoft" icon="cloud">
+    Use MuleSoft Anypoint Platform to design flows.
+
+    ```xml
+    <flow name="DuczerEastIntegration">
+      <http:listener config-ref="HTTP_Listener_config" path="/integrations"/>
+      <http:request method="POST" url="https://api.example.com/v1/events">
+        <http:headers><![CDATA[#[headers]]]></http:headers>
+      </http:request>
+    </flow>
+    ```
+  </Tab>
+</Tabs>
+
+## Event-Driven Connections and Webhooks
+
+Set up webhooks for real-time notifications from Duczer East.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.use(express.json());
+
+  app.post('/webhook', (req, res) => {
+    console.log('Event received:', req.body.event);
+    // Process AI integration event
+    res.status(200).send('OK');
+  });
+
+  app.listen(3000, () => console.log('Webhook ready'));
+  ```
+  ```python
+  from flask import Flask, request, jsonify
+
+  app = Flask(__name__)
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+      event = request.json['event']
+      print(f"Event received: {event}")
+      # Process enterprise integration
+      return jsonify({'status': 'OK'}), 200
+
+  if __name__ == '__main__':
+      app.run(port=3000)
+  ```
+</CodeGroup>
+
+Configure your webhook URL in the dashboard: `https://your-webhook-url.com/webhook`.
+
+<Callout kind="tip">
+  Validate webhook payloads with HMAC signatures using your secret key to ensure security.
+</Callout>
+
+## Third-Party Platform Integrations
+
+Connect Duczer East to popular platforms.
+
+| Platform   | Use Case                  | Endpoint Example                  |
+|------------|---------------------------|-----------------------------------|
+| Cloudera  | Data pipelines            | `https://api.example.com/cloudera` |
+| Apigee    | API proxying              | `https://api.example.com/apigee`  |
+| WSO2      | Enterprise gateway        | `https://api.example.com/wso2`    |
+
+## Agent Access Management and Security
+
+Secure agent access with role-based permissions.
+
+<Expandable title="Advanced Security Configuration" default-open="false">
+  Use JWT tokens for agent authentication.
+
+  ```javascript
+  const jwt = require('jsonwebtoken');
+  const token = jwt.sign({ agentId: 'agent-123' }, 'YOUR_SECRET');
+  // Send to `https://api.example.com/auth/agents`
+  ```
+</Expandable>
+
+## Legacy System Modernization Workflows
+
+Modernize legacy systems step-by-step.
+
+<Steps>
+  <Step title="Assess" icon="search">
+    Identify legacy endpoints and data formats.
+  </Step>
+  <Step title="Proxy" icon="network">
+    Set up Duczer East as a proxy layer.
+  </Step>
+  <Step title="Transform" icon="git-branch">
+    Convert data to modern schemas for AI consumption.
+  </Step>
+  <Step title="Migrate" icon="trending-up">
+    Gradually shift traffic to new integrations.
+  </Step>
+</Steps>
+
+<Request tabs="cURL,JavaScript" show-lines="true">
+  ```bash
+  curl -X POST https://api.example.com/v1/legacy/migrate \
+    -H "Authorization: Bearer YOUR_TOKEN" \
+    -H "Content-Type: application/json" \
+    -d '{"source": "legacy-db", "target": "ai-pipeline"}'
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/legacy/migrate', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_TOKEN',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      source: 'legacy-db',
+      target: 'ai-pipeline'
+    })
+  });
+  ```
+</Request>
+
+<Response tabs="200,400">
+  ```json
+  {
+    "status": "success",
+    "migrationId": "mig-456",
+    "progress": 75
+  }
+  ```
+  ```json
+  {
+    "error": "Invalid source format",
+    "code": "LEGACY_INVALID"
+  }
+  ```
+</Response>

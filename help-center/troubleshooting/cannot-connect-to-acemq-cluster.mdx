@@ -1,0 +1,28 @@
+---
+title: Cannot Connect to AceMQ Cluster
+description: Resolve cluster connection errors in Duczer East.
+---
+
+## Issue
+- Connection refused or timeout
+- Unable to join AceMQ cluster
+
+## Possible Causes
+- Network restriction
+- Incorrect connection URL
+
+## Quick Fix
+<Steps>
+  <Step title="Check URL">
+    Ensure your cluster URL from the dashboard matches your CLI command.
+  </Step>
+  <Step title="Test Connectivity">
+    ````bash
+    nc -vz acemq-east.duczer.com 9094
+    ````
+    If blocked, check firewall or proxy.
+  </Step>
+  <Step title="Regenerate Credentials">
+    Create a new access token in the AceMQ dashboard and update your CLI config.
+  </Step>
+</Steps>

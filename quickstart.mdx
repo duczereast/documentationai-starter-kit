@@ -1,0 +1,158 @@
+---
+title: Getting Started with Duczer East
+description: Set up your account and launch your first project on Duczer East to begin building data-centric AI and integration solutions quickly.
+---
+
+## Prerequisites
+
+Before diving in, ensure you have the following ready:
+
+<Callout kind="info">
+- A valid email address for account registration
+- Access to your organization's API keys or integration credentials
+- Basic familiarity with YAML or JSON for configuration files
+</Callout>
+
+These steps guide you through account setup and your first project in under 5 minutes.
+
+## Sign Up and Onboard
+
+Follow these steps to create your account and complete onboarding.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit [https://app.duczereast.com/signup](https://app.duczereast.com/signup) and enter your email, name, and organization details. Verify your email via the confirmation link sent immediately.
+  </Step>
+
+  <Step title="Complete Onboarding" icon="check-circle">
+    Log in at [https://app.duczereast.com](https://app.duczereast.com). Answer the quick setup questionnaire about your use case (AI & Data, Integration, or KYC/AML). This tailors your dashboard.
+  </Step>
+
+  <Step title="Set Up API Access" icon="key">
+    Generate your first API key from the dashboard under **Settings > API Keys**. Copy the key securely—treat it like a password.
+
+````bash
+# Example: Store your key (replace with your actual key)
+export DU CZER_EAST_API_KEY="your-api-key-here"
+````
+
+  </Step>
+</Steps>
+
+## Create Your First Project
+
+Choose between an AI & Data project or an Integration project based on your needs.
+
+<Tabs>
+  <Tab title="AI & Data Project" icon="zap">
+    Navigate to **Projects > New Project**. Select **AI & Data** template.
+
+    <Image
+      src="https://customer-assets.emergentagent.com/job_duczer-east-redesign/artifacts/zltwsbhe_Logo-Transparency-1.png"
+      alt="Duczer East AI Project Creation"
+      width="800"
+      height="400"
+    />
+
+    Name your project `my-first-ai-pipeline` and select ontology-based setup for knowledge graphs.
+  </Tab>
+
+  <Tab title="Integration Project" icon="settings">
+    From **Projects > New**, pick **Enterprise Integration**. Use the event-driven template.
+
+    Configure initial connectors for your data sources like Kafka or REST APIs.
+  </Tab>
+</Tabs>
+
+## Initial Data Pipeline Configuration
+
+Set up a basic data pipeline using configuration files. Upload or edit via the dashboard editor.
+
+<CodeGroup tabs="YAML,JSON">
+````yaml
+# Data pipeline config for AI ingestion
+pipeline:
+  name: "ontology-ingest"
+  sources:
+    - type: "kafka"
+      topic: "raw-events"
+      bootstrap_servers: "localhost:9092"
+  transforms:
+    - type: "ontology-map"
+      schema: "knowledge-graph-v1"
+  sink:
+    type: "vector-db"
+    endpoint: "https://vector.example.com"
+    api_key: "YOUR_VECTOR_DB_KEY"
+````
+
+````json
+{
+  "pipeline": {
+    "name": "ontology-ingest",
+    "sources": [
+      {
+        "type": "kafka",
+        "topic": "raw-events",
+        "bootstrap_servers": "localhost:9092"
+      }
+    ],
+    "transforms": [
+      {
+        "type": "ontology-map",
+        "schema": "knowledge-graph-v1"
+      }
+    ],
+    "sink": {
+      "type": "vector-db",
+      "endpoint": "https://vector.example.com",
+      "api_key": "YOUR_VECTOR_DB_KEY"
+    }
+  }
+}
+````
+</CodeGroup>
+
+<Callout kind="tip">
+  Replace placeholders like `YOUR_VECTOR_DB_KEY` with real values. Test the pipeline with **Run Preview** in the dashboard.
+</Callout>
+
+## Access Core Tools and Dashboards
+
+Your dashboard provides one-click access to essential tools.
+
+<Columns cols={2}>
+  <Card title="Data Pipeline Monitor" icon="trending-up" href="https://app.duczereast.com/dashboards/pipelines">
+    View real-time metrics, logs, and alerts for your pipelines.
+  </Card>
+
+  <Card title="AI Ontology Editor" icon="brain" href="https://app.duczereast.com/tools/ontology">
+    Build and refine knowledge graphs visually.
+  </Card>
+
+  <Card title="Integration Hub" icon="link" href="https://app.duczereast.com/integration">
+    Manage APIs, webhooks, and connectors.
+  </Card>
+
+  <Card title="KYC/AML Compliance" icon="shield" href="https://app.duczereast.com/compliance">
+    Configure screening and reporting workflows.
+  </Card>
+</Columns>
+
+## Next Steps
+
+You've launched your first project! Dive deeper with these resources:
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="lock" href="/authentication" horizontal>
+    Secure your projects with API keys and OAuth.
+  </Card>
+
+  <Card title="Configuration Guide" icon="settings" href="/configuration" horizontal>
+    Advanced pipeline and ontology setups.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Congrats—you're building data-centric AI solutions faster. Questions? [Contact support](https://duczereast.com/contact).
+</Callout>

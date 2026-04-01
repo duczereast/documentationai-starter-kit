@@ -1,0 +1,152 @@
+---
+title: Core Concepts in Duczer East
+description: Understand the foundational principles of data-centric AI, knowledge graphs, and event-driven architecture that power Duczer East's platform.
+---
+
+## Overview
+
+Duczer East builds on core principles that enable data-centric AI and seamless enterprise integration. You start by establishing a strong semantic foundation, then layer in advanced capabilities like knowledge graphs and event-driven systems. These concepts ensure your AI solutions are reliable, scalable, and production-ready.
+
+<Columns cols={2}>
+  <Card title="Semantic Layers" icon="layers" href="#ontology">
+    Define shared data meanings to power intelligent AI applications.
+  </Card>
+  <Card title="Knowledge Graphs" icon="network" href="#knowledge-graphs">
+    Connect entities with relationships for contextual understanding.
+  </Card>
+  <Card title="Event-Driven Architecture" icon="zap" href="#event-driven">
+    React to data changes in real-time across microservices.
+  </Card>
+  <Card title="Agentic AI" icon="bot" href="#agentic-ai">
+    Autonomous agents that reason and act on your data.
+  </Card>
+  <Card title="Data Modernization" icon="trending-up" href="#modernization">
+    Upgrade legacy systems for AI-ready infrastructure.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  These concepts form the backbone of Duczer East. Master them to build faster, more reliable solutions.
+</Callout>
+
+## Ontology and Semantic Layers for AI
+
+Ontology provides a shared vocabulary for your data, preventing AI failures from ambiguous meanings. You define classes, properties, and relationships upfront, creating a semantic layer that AI models can query reliably.
+
+For example, represent customer data with a simple ontology schema:
+
+<CodeGroup tabs="JSON,TypeScript">
+  ```json
+  {
+    "ontology": {
+      "Customer": {
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "preferences": { "type": "array", "items": "Preference" }
+        }
+      }
+    }
+  }
+  ```
+  ```typescript
+  interface Customer {
+    id: string;
+    name: string;
+    preferences: Preference[];
+  }
+  ```
+</CodeGroup>
+
+<ParamField path="ontology" param-type="object" required="true">
+  Root object defining your domain model.
+</ParamField>
+
+## Knowledge Graphs and Vector Databases
+
+Knowledge graphs store entities and relationships explicitly, while vector databases enable semantic search via embeddings. You combine them for hybrid retrieval: graph traversal for structure, vectors for similarity.
+
+```mermaid
+graph TD
+    A[User Query] --> B[Vector Search]
+    B --> C[Top Candidates]
+    C --> D[Graph Traversal]
+    D --> E[Enriched Context]
+    E --> F[AI Response]
+```
+
+<Tabs>
+  <Tab title="Graph Query" icon="database">
+    Traverse relationships:
+    ```cypher
+    MATCH (u:User)-[:PREFERS]->(p:Product)
+    RETURN u, p
+    LIMIT 10
+    ```
+  </Tab>
+  <Tab title="Vector Search" icon="search">
+    Find similar items:
+    ```javascript
+    const results = await vectorDB.similaritySearch(
+      queryEmbedding,
+      { k: 5 }
+    );
+    ```
+  </Tab>
+</Tabs>
+
+## Event-Driven Architecture and Microservices
+
+In event-driven systems, microservices communicate via events rather than direct calls. You publish changes to a broker, and subscribers react asynchronously, enabling scalability and resilience.
+
+<Steps>
+  <Step title="Publish Event" icon="send">
+    ```javascript
+    await broker.publish('user.created', {
+      id: 'user123',
+      email: 'user@example.com'
+    });
+    ```
+  </Step>
+  <Step title="Subscribe" icon="bell">
+    ```javascript
+    broker.subscribe('user.created', async (event) => {
+      await sendWelcomeEmail(event.data);
+    });
+    ```
+  </Step>
+  <Step title="Scale" icon="trending-up">
+    Add consumers without changing producers.
+  </Step>
+</Steps>
+
+## Agentic AI Principles
+
+Agentic AI lets autonomous agents plan, reason, and act using your data infrastructure. You equip them with tools for ontology queries, graph searches, and event emissions.
+
+<Expandable title="Agent Workflow" default-open="true">
+  Agents follow a loop: observe state, plan actions, execute via tools, reflect on outcomes. This powers complex workflows like automated customer support.
+</Expandable>
+
+<Callout kind="tip">
+  Start agents with clear tool definitions tied to your ontology for grounded reasoning.
+</Callout>
+
+## Data Infrastructure Modernization Basics
+
+Modernize by assessing legacy systems, migrating to cloud-native storage, and integrating AI pipelines. You achieve this through incremental steps.
+
+| Phase | Focus | Tools |
+|-------|--------|-------|
+| Assess | Data quality, schemas | Profiling tools |
+| Migrate | ETL to event streams | Kafka, Flink |
+| Optimize | Vector indexes, graphs | Neo4j, Pinecone |
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="book-open" href="/quickstart">
+    Apply these concepts hands-on.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Dive into endpoints.
+  </Card>
+</Columns>

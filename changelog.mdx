@@ -1,0 +1,141 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements in Duczer East to stay informed about platform enhancements.
+---
+
+## Changelog
+
+Duczer East delivers continuous improvements in AI and data engineering, enterprise integration, and KYC/AML compliance. Review release notes below to understand new capabilities, security fixes, and performance enhancements.
+
+<Callout kind="info">
+  Bookmark this page and check back regularly. Each release includes migration guides and detailed changelogs on GitHub.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added ontology builder for data-centric AI workflows, enabling semantic layer creation with knowledge graphs.
+- Introduced vector database integration supporting Pinecone and Weaviate for agentic AI embeddings.
+- Enhanced event-driven architecture with new MCP (Message Control Protocol) connectors for real-time integrations.
+
+## Improvements
+
+- Optimized query performance by `>30%` in data engineering pipelines.
+- Improved KYC/AML screening with real-time AML watchlist updates.
+
+## Bug Fixes
+
+- Fixed intermittent failures in A2A (Application-to-Application) API calls.
+- Resolved configuration drift in multi-tenant deployments.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["security", "bugfix"]}>
+
+## New Features
+
+- Integrated advanced KYC/AML compliance module with biometric verification support.
+- Added enterprise-grade security for integration pipelines, including zero-trust API gateways.
+
+## Improvements
+
+- Streamlined data engineering setup with one-click ontology imports from Cloudera and WSO2 ecosystems.
+
+## Bug Fixes
+
+- Patched potential XSS vulnerabilities in dashboard UI components.
+- Fixed race conditions in high-throughput event streaming.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched core AI & Data Engineering pillar with agentic AI orchestration.
+- Introduced Integration DNA framework for microservices and event-driven systems.
+- Built foundational KYC/AML tooling with regulatory compliance templates.
+
+## Breaking Changes
+
+- Updated default configuration schema; review migration guide for legacy setups.
+
+## Initial Setup
+
+- Complete Docker and Helm charts for rapid deployment.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade your Duczer East deployment safely.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+
+    Create a full snapshot of your databases and configurations.
+
+````bash
+duczer-backup --all --output=/backups/latest
+````
+
+  </Step>
+  <Step title="Update CLI" icon="download">
+
+    Install the latest CLI version.
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install -g duczer-cli@latest
+````
+      </Tab>
+      <Tab title="Docker" icon="docker">
+````bash
+docker pull duczer/cli:latest
+alias duczer='docker run --rm -v $(pwd):/workspace duczer/cli'
+````
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Run Migration" icon="settings">
+
+    Execute automated migrations.
+
+````bash
+duczer migrate --version=1.2.0
+duczer validate --check-integrity
+````
+
+  </Step>
+  <Step title="Restart Services" icon="refresh-cw">
+
+    Restart and verify.
+
+````bash
+duczer restart --services=all
+duczer healthcheck
+````
+
+  </Step>
+</Steps>
+
+<Expandable title="Contributing to Releases" default-open="false">
+
+Submit pull requests via GitHub. Focus on:
+
+- New connectors for AI vector stores
+- Performance benchmarks for integrations
+- Compliance tests for KYC/AML
+
+Review our [contribution guidelines](https://github.com/duczereast/duczer-east/blob/main/CONTRIBUTING.md).
+
+</Expandable>
+
+<Callout kind="tip">
+  For enterprise support or custom upgrades, [contact our team](https://duczereast.com/contact).
+</Callout>
